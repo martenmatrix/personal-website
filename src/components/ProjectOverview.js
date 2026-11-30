@@ -83,7 +83,7 @@ function ProjectOverview() {
 
     return (
         <div className="project-overview">
-            <Header title={project.title.toLowerCase()}/>
+            <Header title={project.title?.toLowerCase()}/>
             <ProjectImage project={project}/>
             <ViewRepository project={project}/>
             {

@@ -21,6 +21,11 @@ jest.mock('../data/projects.js', () => [
         git: 'https://example.org',
         readme: 'https://example.org',
     },
+    {
+        id: 'untitled-project',
+        git: 'https://example.org',
+        hide: true,
+    },
 ]);
 
 test('display error message on a not existing project', () => {
@@ -36,6 +41,13 @@ test('displays the project title in lowercase', () => {
     render(<ProjectOverview />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'capital gains calculator' })).toBeInTheDocument();
+});
+
+test('opens a project without a configured title by its direct link', () => {
+    jest.spyOn(Router, 'useParams').mockReturnValue({ projectId: 'untitled-project' });
+    render(<ProjectOverview />);
+
+    expect(screen.getByRole('link', { name: /view repository/ })).toHaveAttribute('href', 'https://example.org');
 });
 
 test('clicking on image enlarges it and that is stated', () => {

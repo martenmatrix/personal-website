@@ -1,6 +1,6 @@
 {
-  "short_name": "Portfolio",
-  "name": "Marten's Portfolio",
+  "short_name": "portfolio",
+  "name": "marten's portfolio",
   "icons": [
     {
       "src": "icons/favicon.ico",
