@@ -53,7 +53,7 @@ test('opens a project without a configured title by its direct link', () => {
 test('clicking on image enlarges it and that is stated', () => {
     jest.spyOn(Router, 'useParams').mockReturnValue({ projectId: 'fifo-calc' });
     render(<ProjectOverview />);
-    screen.getByText('Click the image to enlarge');
+    screen.getByText('click the image to enlarge');
     const image = screen.getByAltText('Website being used');
 
     expect(image.src).toBe('https://example.org/image.gif');
