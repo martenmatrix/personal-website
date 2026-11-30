@@ -4,7 +4,7 @@ import Homepage from '../components/Homepage';
 
 jest.mock('../data/links', () =>
     [
-        { title: 'link', href: 'https://example.org' },
+        { title: 'Link', href: 'https://example.org' },
         { title: 'link', href: 'https://example.net', newTab: false },
         { title: 'link', href: 'https://example.com', newTab: true },
     ]
@@ -31,7 +31,7 @@ test('shows marten bitterling above the navigation', () => {
     expect(heading.nextElementSibling).toBe(links);
 });
 
-test('title is displayed as child of anchor tag', () => {
+test('displays link titles in lowercase', () => {
     render(<Homepage />);
     const navigationLinks = screen.getAllByRole('listitem');
 

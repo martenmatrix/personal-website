@@ -11,7 +11,7 @@ function LinkPage({ title, links }) {
                     {links.map(({ href, title, newTab }, index) => (
                         <li key={href} style={{ animationDelay: `${200 * index}ms` }}>
                             <LinkDesign to={href} target={newTab ? '_blank' : '_self'}>
-                                {title}
+                                {title.toLowerCase()}
                             </LinkDesign>
                         </li>
                     ))}

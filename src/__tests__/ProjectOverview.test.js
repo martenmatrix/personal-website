@@ -31,12 +31,11 @@ test('display error message on a not existing project', () => {
     expect(errorMessage).toBeInTheDocument();
 });
 
-test('displays title', () => {
+test('displays the project title in lowercase', () => {
     jest.spyOn(Router, 'useParams').mockReturnValue({ projectId: 'fifo-calc' });
     render(<ProjectOverview />);
 
-    screen.getByRole('heading', { level: 1, name: 'Capital Gains Calculator' });
-    screen.debug()
+    expect(screen.getByRole('heading', { level: 1, name: 'capital gains calculator' })).toBeInTheDocument();
 });
 
 test('clicking on image enlarges it and that is stated', () => {

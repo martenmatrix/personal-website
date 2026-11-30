@@ -28,7 +28,7 @@ function AllProjects({ showProjects }) {
 
     const projectLinks = sortedProjects.map(({ id, title }) => ({
         href: id,
-        title: title.toLowerCase(),
+        title,
     }));
 
     return <LinkPage title="projects" links={projectLinks} />;
